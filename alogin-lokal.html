@@ -42,7 +42,7 @@
       align-items: center;
       justify-content: center;
       padding: 40px 24px 32px;
-      will-change: opacity, transform, filter;
+      will-change: opacity, transform;
       animation: bgSmoothIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -72,12 +72,10 @@
     @keyframes bgSmoothIn {
       0% {
         opacity: 0;
-        filter: blur(14px);
         transform: scale(1.05);
       }
       100% {
         opacity: 1;
-        filter: blur(0);
         transform: scale(1);
       }
     }
@@ -85,25 +83,21 @@
     @keyframes elementSmoothIn {
       0% {
         opacity: 0;
-        filter: blur(10px);
-        transform: translateY(18px);
+        transform: translate3d(0, 18px, 0);
       }
       100% {
         opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
     @keyframes sceneFadeOut {
       0% {
         opacity: 1;
-        filter: blur(0px);
         transform: scale(1);
       }
       100% {
         opacity: 0;
-        filter: blur(10px);
         transform: scale(1.03);
       }
     }
@@ -131,7 +125,6 @@
       justify-content: space-between;
       text-align: center;
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
-      will-change: opacity, transform;
     }
 
     .top-brand {
@@ -151,6 +144,7 @@
       height: 84px;
       object-fit: contain;
       display: inline-block;
+      transform: translate3d(0, 0, 0);
       will-change: opacity, filter;
       animation: logoPulse 2.6s ease-in-out infinite;
     }
@@ -225,7 +219,7 @@
       align-items: center;
       justify-content: center;
       min-width: 240px;
-      padding: 14px 36px;
+      padding: 14px 32px;
       background: var(--accent);
       border: none;
       border-radius: 10px;
@@ -300,7 +294,7 @@
       </div>
 
       <div class="bottom-section">
-        <button id="finishBtn" class="finish-btn" type="button">Finish!</button>
+        <button id="finishBtn" class="finish-btn" type="button">Check Today's Special Deal</button>
         <div class="footer-brand">
           <svg viewBox="0 0 24 24">
             <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
@@ -314,7 +308,13 @@
   <canvas id="dustCanvas"></canvas>
 
   <script>
-    const FINISH_REDIRECT_URL = "https://www.google.com"; // Ganti ke URL tujuan akhir di GitHub Pages (bukan index.html)
+    const WA_PHONE_NUMBER = "6282302314000"; // Ganti dengan nomor WA reguler (format 628...), nanti tinggal ganti ke nomor WA Business
+    const WA_DEFAULT_MESSAGE = "Halo AADK, saya mau cek promo spesial hari ini";
+    const FINISH_REDIRECT_URL =
+      "https://wa.me/" +
+      WA_PHONE_NUMBER +
+      "?text=" +
+      encodeURIComponent(WA_DEFAULT_MESSAGE);
 
     const guestName = (sessionStorage.getItem("guestName") || "").trim();
     if (guestName) {
