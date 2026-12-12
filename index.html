@@ -82,50 +82,48 @@
       }
     }
 
+    @keyframes logoPulse {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.25));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.85))
+                drop-shadow(0 0 22px rgba(255, 220, 185, 0.45));
+      }
+    }
+
     .card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
+      max-width: 400px;
       margin: 0 auto;
-      background: linear-gradient(145deg, rgba(31, 31, 37, 0.66), rgba(17, 17, 21, 0.58));
-      backdrop-filter: blur(30px) saturate(125%);
-      -webkit-backdrop-filter: blur(30px) saturate(125%);
-      border: 1px solid rgba(255, 255, 255, 0.17);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      border-radius: 26px;
-      padding: 28px 28px 22px;
+      background: rgba(20, 20, 24, 0.32);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 24px;
+      padding: 36px 28px 24px;
       will-change: opacity, transform, filter;
       animation: cardSmoothIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
     .logo {
-      display: flex;
-      justify-content: center;
-      margin: 0 auto 24px;
+      text-align: center;
+      margin-bottom: 20px;
     }
 
-    .logo-card {
-      width: min(210px, 68%);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 22px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20),
-                  0 0 24px rgba(255, 255, 255, 0.10);
-      overflow: hidden;
-    }
-
-    .logo-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 112px;
+    .logo img {
+      width: auto;
+      max-width: 130px;
+      height: 94px;
       object-fit: contain;
+      display: inline-block;
+      will-change: opacity, filter;
+      animation: logoPulse 2.6s ease-in-out infinite;
     }
 
     .badge-wrap {
@@ -141,15 +139,13 @@
       text-transform: uppercase;
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 5px 14px;
+      padding: 4px 14px;
       border-radius: 999px;
-      background: rgba(255, 106, 0, 0.07);
       text-align: center;
-      margin-bottom: 0;
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
       margin-bottom: 8px;
       color: var(--text);
@@ -181,9 +177,9 @@
       color: var(--text);
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 13px;
+      border-radius: 10px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input::placeholder {
@@ -201,13 +197,13 @@
       font-size: 15px;
       font-weight: 700;
       color: #0c0c0e;
-      background: var(--accent);
+      background: linear-gradient(180deg, #ff7b1a 0%, var(--accent) 100%);
       border: none;
-      border-radius: 13px;
+      border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.28);
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.45);
       transition: transform 0.12s, opacity 0.2s;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .btn:active:not(:disabled) {
@@ -228,24 +224,27 @@
 
     .footer-brand {
       margin-top: 24px;
-      padding-top: 17px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       text-align: center;
       font-size: 12px;
-      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .footer-brand svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+    }
+
+    .footer-brand span em {
       color: var(--accent);
-    }
-
-    @media (max-width: 480px) {
-      body { padding: 14px; }
-      .card { padding: 24px 20px 20px; border-radius: 23px; }
-      .logo { margin-bottom: 20px; }
-      .logo-card { width: min(190px, 66%); padding: 10px 15px; border-radius: 19px; }
-      h1 { font-size: 23px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-layer, .card { animation: none; }
+      font-style: normal;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -254,9 +253,7 @@
 
   <div class="card">
     <div class="logo">
-      <div class="logo-card">
-        <img src="logo.webp" alt="AADK" />
-      </div>
+      <img src="logo.png" alt="AADK JEMURSARI" />
     </div>
 
     <div class="badge-wrap">
@@ -280,7 +277,12 @@
       <div id="statusMsg" class="msg"></div>
     </form>
 
-    <div class="footer-brand">Internet Provided by BLiP</div>
+    <div class="footer-brand">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+      </svg>
+      <span>Internet Provided by <em>BLiP</em></span>
+    </div>
   </div>
 
   <script>
