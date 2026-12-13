@@ -272,6 +272,17 @@
       width: 215px;
       height: 225px;
       margin: 0 auto;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s ease;
+    }
+
+    .product-stage:hover {
+      transform: scale(1.03);
+    }
+
+    .product-stage:active {
+      transform: scale(0.98);
     }
 
     .product-stage::after {
@@ -284,6 +295,7 @@
       height: 14px;
       background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, transparent 75%);
       z-index: 0;
+      pointer-events: none;
     }
 
     .spawn-item {
@@ -298,18 +310,41 @@
       --ty: -50%;
       transform: translate(var(--tx), var(--ty));
       will-change: transform, opacity;
-      animation: arcadeLoopIn 4.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      animation: arcadeLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
     }
 
-    .layer-banner {
-      left: 50%;
-      top: 43%;
-      width: 94%;
+    /* Proporsi dikompensasi dari kanvas 1:1 agar pas persis komposisi target */
+    .layer-today {
+      left: 21%;
+      top: 41%;
+      width: 60%;
       z-index: 1;
-      --pop-x: -14px;
-      --pop-y: -18px;
-      --pop-rot: -7deg;
+      --pop-x: -18px;
+      --pop-y: -14px;
+      --pop-rot: -8deg;
       animation-delay: 0.48s;
+    }
+
+    .layer-special {
+      left: 57%;
+      top: 23%;
+      width: 72%;
+      z-index: 1;
+      --pop-x: 4px;
+      --pop-y: -22px;
+      --pop-rot: -5deg;
+      animation-delay: 0.56s;
+    }
+
+    .layer-deal {
+      left: 79%;
+      top: 45%;
+      width: 46%;
+      z-index: 1;
+      --pop-x: 18px;
+      --pop-y: -12px;
+      --pop-rot: 8deg;
+      animation-delay: 0.64s;
     }
 
     .layer-matcha {
@@ -320,7 +355,7 @@
       --pop-x: -18px;
       --pop-y: 16px;
       --pop-rot: -8deg;
-      animation-delay: 0.62s;
+      animation-delay: 0.76s;
     }
 
     .layer-kopi {
@@ -331,7 +366,7 @@
       --pop-x: 18px;
       --pop-y: 14px;
       --pop-rot: 7deg;
-      animation-delay: 0.74s;
+      animation-delay: 0.88s;
     }
 
     .layer-pasta {
@@ -342,7 +377,7 @@
       --pop-x: -22px;
       --pop-y: 22px;
       --pop-rot: -9deg;
-      animation-delay: 0.86s;
+      animation-delay: 1.00s;
     }
 
     .layer-snack {
@@ -353,7 +388,7 @@
       --pop-x: 22px;
       --pop-y: 22px;
       --pop-rot: 9deg;
-      animation-delay: 0.98s;
+      animation-delay: 1.12s;
     }
 
     .cta-btn {
@@ -377,7 +412,7 @@
       overflow: hidden;
       opacity: 0;
       will-change: transform, opacity;
-      animation: arcadeBtnLoopIn 4.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.08s infinite;
+      animation: arcadeBtnLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.24s infinite;
     }
 
     .cta-btn:hover:not(:disabled) {
@@ -468,8 +503,10 @@
 
       <div class="bottom-section">
         <div class="deal-cta-group">
-          <div class="product-stage" aria-label="Today's Special Deal - AADK Menu">
-            <img src="banner-deal.png" alt="Today's Special Deal" class="spawn-item layer-banner" />
+          <div id="promoStage" class="product-stage" role="button" tabindex="0" aria-label="Today's Special Deal - Tap to chat on WhatsApp">
+            <img src="deal-today.png" alt="Today's" class="spawn-item layer-today" />
+            <img src="deal-special.png" alt="Special" class="spawn-item layer-special" />
+            <img src="deal-word.png" alt="Deal" class="spawn-item layer-deal" />
             <img src="item-matcha.png" alt="Iced Matcha" class="spawn-item layer-matcha" />
             <img src="item-kopi.png" alt="Iced Coffee" class="spawn-item layer-kopi" />
             <img src="item-pasta.png" alt="AADK Pasta" class="spawn-item layer-pasta" />
@@ -510,6 +547,7 @@
 
     const scene = document.getElementById("scene");
     const contentBlock = document.getElementById("contentBlock");
+    const promoStage = document.getElementById("promoStage");
     const finishBtn = document.getElementById("finishBtn");
     const canvas = document.getElementById("dustCanvas");
     const ctx = canvas.getContext("2d");
@@ -581,9 +619,22 @@
       requestAnimationFrame(animate);
     }
 
-    finishBtn.addEventListener("click", function () {
+    let isRedirecting = false;
+    function triggerWaRedirect() {
+      if (isRedirecting) return;
+      isRedirecting = true;
       finishBtn.disabled = true;
+      promoStage.style.pointerEvents = "none";
       spawnDustAndDissolve();
+    }
+
+    finishBtn.addEventListener("click", triggerWaRedirect);
+    promoStage.addEventListener("click", triggerWaRedirect);
+    promoStage.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerWaRedirect();
+      }
     });
   </script>
 </body>
