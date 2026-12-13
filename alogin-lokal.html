@@ -7,7 +7,8 @@
   <style>
     :root {
       --accent: #ff6a00;
-      --accent-glow: rgba(255, 106, 0, 0.35);
+      --accent-dark: #ff5500;
+      --accent-glow: rgba(255, 106, 0, 0.32);
       --text: #ffffff;
       --cream: #f3e5d8;
       --location-text: #d8d2cb;
@@ -18,13 +19,14 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       background-color: #000000;
       color: var(--text);
     }
@@ -32,25 +34,31 @@
     #scene {
       position: relative;
       width: 100%;
-      height: 100%;
+      min-height: 100vh;
       background-color: #0c0c0e;
-      background-image: url('background.webp');
+      background-image: url('bg-portrait.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 40px 24px 32px;
+      padding: 20px 20px 22px;
       will-change: opacity, transform;
       animation: bgSmoothIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      #scene {
+        background-image: url('bg-landscape.webp');
+      }
     }
 
     #scene::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.78) 100%);
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.8) 100%);
       z-index: 0;
       animation: overlayFadeIn 1.1s ease-out both;
     }
@@ -61,12 +69,8 @@
     }
 
     @keyframes overlayFadeIn {
-      0% {
-        opacity: 0.2;
-      }
-      100% {
-        opacity: 1;
-      }
+      0% { opacity: 0.2; }
+      100% { opacity: 1; }
     }
 
     @keyframes bgSmoothIn {
@@ -114,15 +118,43 @@
       }
     }
 
-    @keyframes btnPulse {
-      0%, 100% {
-        opacity: 0.78;
-        filter: drop-shadow(0 0 5px rgba(255, 106, 0, 0.28));
+    /* Loop pop-in: start & running bebas pop, ending (14%..84%) terkunci di posisi akhir */
+    @keyframes arcadeLoopIn {
+      0% {
+        opacity: 0;
+        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.42) rotate(var(--pop-rot, -6deg));
       }
-      50% {
+      9% {
         opacity: 1;
-        filter: drop-shadow(0 0 14px rgba(255, 106, 0, 0.75))
-                drop-shadow(0 0 24px rgba(255, 138, 56, 0.4));
+        transform: translate(var(--tx, -50%), calc(var(--ty, -50%) - 4px)) scale(1.06) rotate(0deg);
+      }
+      14%, 84% {
+        opacity: 1;
+        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(1) rotate(0deg);
+      }
+      94%, 100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx, -50%) + var(--pop-x, 0px)), calc(var(--ty, -50%) + var(--pop-y, 20px))) scale(0.65) rotate(var(--pop-rot, -6deg));
+      }
+    }
+
+    /* Pop-in untuk tombol tanpa animasi glow */
+    @keyframes arcadeBtnLoopIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.75);
+      }
+      9% {
+        opacity: 1;
+        transform: translate3d(0, -3px, 0) scale(1.04);
+      }
+      14%, 84% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      94%, 100% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.85);
       }
     }
 
@@ -130,30 +162,31 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 500px;
-      min-height: 82vh;
+      max-width: 480px;
+      min-height: 90vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
       text-align: center;
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
 
     .top-brand {
-      padding-top: 4px;
+      padding-top: 2px;
       opacity: 0;
       animation: elementSmoothIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
     }
 
     .brand-logo {
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       text-align: center;
     }
 
     .brand-logo img {
       width: auto;
-      max-width: 120px;
-      height: 84px;
+      max-width: 195px;
+      height: 104px;
       object-fit: contain;
       display: inline-block;
       transform: translate3d(0, 0, 0);
@@ -162,54 +195,54 @@
     }
 
     .tagline {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--text);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .divider {
-      width: 170px;
+      width: 160px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
       margin: 0 auto;
     }
 
     .middle-status {
-      padding: 18px 0;
+      padding: 4px 0;
       opacity: 0;
       animation: elementSmoothIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
     }
 
     .greeting {
-      font-size: 29px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--text);
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
 
     .connected-status {
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .vibe-line {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--cream);
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
-      line-height: 1.6;
-      margin-bottom: 16px;
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
     .location-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 2.2px;
       text-transform: uppercase;
@@ -221,53 +254,158 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 4px;
+      padding-top: 2px;
+      padding-bottom: 2px;
       opacity: 0;
-      animation: elementSmoothIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+      animation: elementSmoothIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
     }
 
-    .finish-btn {
+    .deal-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .product-stage {
+      position: relative;
+      width: 215px;
+      height: 225px;
+      margin: 0 auto;
+    }
+
+    .product-stage::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 14px;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, transparent 75%);
+      z-index: 0;
+    }
+
+    .spawn-item {
+      position: absolute;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.68));
+      opacity: 0;
+      --tx: -50%;
+      --ty: -50%;
+      transform: translate(var(--tx), var(--ty));
+      will-change: transform, opacity;
+      animation: arcadeLoopIn 4.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .layer-banner {
+      left: 50%;
+      top: 43%;
+      width: 94%;
+      z-index: 1;
+      --pop-x: -14px;
+      --pop-y: -18px;
+      --pop-rot: -7deg;
+      animation-delay: 0.48s;
+    }
+
+    .layer-matcha {
+      left: 39%;
+      top: 52%;
+      width: 40%;
+      z-index: 2;
+      --pop-x: -18px;
+      --pop-y: 16px;
+      --pop-rot: -8deg;
+      animation-delay: 0.62s;
+    }
+
+    .layer-kopi {
+      left: 61%;
+      top: 45%;
+      width: 56%;
+      z-index: 2;
+      --pop-x: 18px;
+      --pop-y: 14px;
+      --pop-rot: 7deg;
+      animation-delay: 0.74s;
+    }
+
+    .layer-pasta {
+      left: 34%;
+      top: 75%;
+      width: 50%;
+      z-index: 3;
+      --pop-x: -22px;
+      --pop-y: 22px;
+      --pop-rot: -9deg;
+      animation-delay: 0.86s;
+    }
+
+    .layer-snack {
+      left: 68%;
+      top: 76%;
+      width: 51%;
+      z-index: 3;
+      --pop-x: 22px;
+      --pop-y: 22px;
+      --pop-rot: 9deg;
+      animation-delay: 0.98s;
+    }
+
+    .cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 240px;
-      padding: 14px 32px;
-      background: var(--accent);
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 4px 18px var(--accent-glow);
-      color: #0c0c0e;
-      font-size: 15px;
-      font-weight: 700;
-      text-shadow: none;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 210, 175, 0.25);
       cursor: pointer;
-      transform: translate3d(0, 0, 0);
-      will-change: opacity, filter;
-      animation: btnPulse 2.6s ease-in-out infinite;
-      transition: transform 0.12s, opacity 0.2s;
+      text-decoration: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 6px 18px var(--accent-glow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: arcadeBtnLoopIn 4.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.08s infinite;
     }
 
-    .finish-btn:active:not(:disabled) {
+    .cta-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(255, 100, 0, 0.42);
+    }
+
+    .cta-btn:active:not(:disabled) {
       animation: none;
       opacity: 1;
-      transform: scale(0.98);
+      transform: translateY(0) scale(0.98);
     }
 
-    .finish-btn:disabled {
+    .cta-btn:disabled {
       animation: none;
       opacity: 0.7;
       cursor: not-allowed;
     }
 
     .footer-brand {
-      margin-top: 24px;
+      margin-top: 14px;
       font-size: 12px;
+      color: var(--muted);
+      text-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      color: var(--muted);
-      text-shadow: none;
     }
 
     .footer-brand svg {
@@ -291,6 +429,23 @@
       pointer-events: none;
       z-index: 10;
     }
+
+    @media (max-width: 400px) {
+      .brand-logo img {
+        height: 92px;
+      }
+      .greeting {
+        font-size: 23px;
+      }
+      .product-stage {
+        width: 196px;
+        height: 206px;
+      }
+      .cta-btn {
+        padding: 11px 24px;
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -312,7 +467,21 @@
       </div>
 
       <div class="bottom-section">
-        <button id="finishBtn" class="finish-btn" type="button">Check Today's Special Deal</button>
+        <div class="deal-cta-group">
+          <div class="product-stage" aria-label="Today's Special Deal - AADK Menu">
+            <img src="banner-deal.png" alt="Today's Special Deal" class="spawn-item layer-banner" />
+            <img src="item-matcha.png" alt="Iced Matcha" class="spawn-item layer-matcha" />
+            <img src="item-kopi.png" alt="Iced Coffee" class="spawn-item layer-kopi" />
+            <img src="item-pasta.png" alt="AADK Pasta" class="spawn-item layer-pasta" />
+            <img src="item-snack.png" alt="AADK Crispy Bites" class="spawn-item layer-snack" />
+          </div>
+
+          <button id="finishBtn" class="cta-btn" type="button">
+            <span>Tap for More Info</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
         <div class="footer-brand">
           <svg viewBox="0 0 24 24">
             <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
@@ -327,7 +496,7 @@
 
   <script>
     const WA_PHONE_NUMBER = "6282302314000"; // Ganti dengan nomor WA reguler (format 628...), nanti tinggal ganti ke nomor WA Business
-    const WA_DEFAULT_MESSAGE = "Halo AADK, saya mau cek promo spesial hari ini";
+    const WA_DEFAULT_MESSAGE = "Halo AADK, Saya mau cek promo spesial hari ini!";
     const FINISH_REDIRECT_URL =
       "https://wa.me/" +
       WA_PHONE_NUMBER +
