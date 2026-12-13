@@ -322,21 +322,21 @@
       animation: arcadeLoopIn 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
     }
 
-    /* Proporsi dikompensasi dari kanvas 1:1 agar pas persis komposisi target */
+    /* Today's diturunkan supaya bagian bawah/'s' menyentuh tipis di belakang cup makanan */
     .layer-today {
-      left: 21%;
-      top: 41%;
-      width: 60%;
+      left: 16%;
+      top: 43%;
+      width: 64%;
       z-index: 1;
       --pop-x: -18px;
-      --pop-y: -14px;
+      --pop-y: -12px;
       --pop-rot: -8deg;
       animation-delay: 0.48s;
     }
 
     .layer-special {
-      left: 57%;
-      top: 23%;
+      left: 55%;
+      top: 24%;
       width: 72%;
       z-index: 1;
       --pop-x: 4px;
@@ -346,12 +346,12 @@
     }
 
     .layer-deal {
-      left: 79%;
-      top: 45%;
+      left: 84%;
+      top: 50%;
       width: 46%;
       z-index: 1;
-      --pop-x: 18px;
-      --pop-y: -12px;
+      --pop-x: 20px;
+      --pop-y: 8px;
       --pop-rot: 8deg;
       animation-delay: 0.64s;
     }
@@ -516,6 +516,9 @@
         width: 196px;
         height: 204px;
       }
+      .layer-today {
+        top: 45%;
+      }
       .cta-btn {
         padding: 10px 24px;
         font-size: 13.5px;
@@ -547,10 +550,10 @@
         </div>
 
         <div class="deal-cta-group">
-          <div id="promoStage" class="product-stage" role="button" tabindex="0" aria-label="Today's Special deal - Tap to chat on WhatsApp">
+          <div id="promoStage" class="product-stage" role="button" tabindex="0" aria-label="Today's Special Offers - Tap to chat on WhatsApp">
             <img src="deal-today.png" alt="Today's" class="spawn-item layer-today" />
             <img src="deal-special.png" alt="Special" class="spawn-item layer-special" />
-            <img src="deal-word.png" alt="deal" class="spawn-item layer-deal" />
+            <img src="deal-word.png" alt="Offers" class="spawn-item layer-deal" />
             <img src="item-matcha.png" alt="Iced Matcha" class="spawn-item layer-matcha" />
             <img src="item-kopi.png" alt="Iced Coffee" class="spawn-item layer-kopi" />
             <img src="item-pasta.png" alt="AADK Pasta" class="spawn-item layer-pasta" />
@@ -683,3 +686,6 @@
   </script>
 </body>
 </html>
+```[cite: 2]
+
+Kalau di *preview* ternyata masih kurang turun dikit atau kelewatan numpuk cup-nya, tinggal bilang aja mau digeser berapa persen lagi.
